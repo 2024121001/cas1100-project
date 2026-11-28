@@ -6,7 +6,9 @@
 from pathlib import Path
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_HERE = Path(__file__).resolve().parent
+# data 폴더가 있으면 그 안에서, 없으면 이 파일과 같은 폴더에서 CSV를 찾는다
+DATA_DIR = next((d for d in [_HERE / "data", _HERE.parent / "data"] if d.is_dir()), _HERE)
 
 REQUIRED = {
     "gallup": ["president", "ideology", "term_year", "term_quarter",

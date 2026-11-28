@@ -1,7 +1,10 @@
 """가설 1~3 검증 분석 모듈."""
 import numpy as np
 import pandas as pd
-from . import stats as S
+try:
+    from . import stats as S
+except ImportError:  # 파일들을 한 폴더에 두고 실행하는 경우
+    import stats as S
 
 EVENTS = ["export_ctrl", "covid", "summit_2023", "china_thaw"]
 TARGETS = {"japan_temp": "일본 호감도", "china_temp": "중국 호감도",

@@ -7,7 +7,8 @@ from matplotlib import font_manager as fm
 import numpy as np
 import pandas as pd
 
-OUT = Path(__file__).resolve().parent.parent / "output"
+_HERE = Path(__file__).resolve().parent
+OUT = (_HERE.parent if _HERE.name == "src" else _HERE) / "output"
 JP, CN = "#2a78d6", "#eb6834"          # 일본=파랑, 중국=주황 (모든 그림에서 고정)
 PROG, CONS = "#1baf7a", "#6250d6"      # 진보=청록, 보수=보라
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"

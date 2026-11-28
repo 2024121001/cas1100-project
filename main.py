@@ -4,9 +4,18 @@
 import sys
 import pandas as pd
 from pathlib import Path
-from src.preprocess import build_merged
-from src import analysis as A
-from src.stats import stars
+try:  # src 폴더 구조
+    from src.preprocess import build_merged
+    from src import analysis as A
+    from src.stats import stars
+    from src import plots
+except ModuleNotFoundError as e:  # 모든 파일을 한 폴더에 둔 구조
+    if e.name != "src":
+        raise
+    from preprocess import build_merged
+    import analysis as A
+    from stats import stars
+    import plots
 
 OUT = Path(__file__).resolve().parent / "output"
 pd.set_option("display.width", 140)
@@ -67,7 +76,6 @@ def main():
 
     (OUT / "results.txt").write_text("\n".join(log), encoding="utf-8")
 
-    from src import plots
     plots.make_all(merged, d, regs)
     print(f"\n그래프·결과 저장 완료 -> {OUT}")
 
