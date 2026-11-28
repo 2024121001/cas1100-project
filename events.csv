@@ -1,0 +1,5 @@
+event,start_month,end_month,target,description
+export_ctrl,2019-07,2020-01,japan,일본 수출규제·불매운동 (2019.7~)
+covid,2020-02,2020-10,china,코로나19 확산 초기 (중국 발원 논란)
+summit_2023,2023-04,2023-07,japan,한일 정상회담·셔틀외교 복원 (2023.3~)
+china_thaw,2026-01,2026-04,china,시진핑 국빈 방한(2025.11)·이재명 국빈 방중(2026.1)
